@@ -1,9 +1,9 @@
 const http = require('http')
+const WebSocket = require('ws')
 const { setupWSConnection } = require('y-websocket/bin/utils')
-const { WebSocketServer } = require('ws')
 
 const host = process.env.HOST || '0.0.0.0'
-const port = process.env.PORT || 1234
+const port = parseInt(process.env.PORT || '1234', 10)
 
 // シンプルなHTTPサーバー（Renderのヘルスチェック用）
 const server = http.createServer((req, res) => {
@@ -11,11 +11,10 @@ const server = http.createServer((req, res) => {
   res.end('Runespire WS Server is running\n')
 })
 
-// WebSocketサーバー
-const wss = new WebSocketServer({ server })
+// WebSocketサーバー（WebSocket.Server を使う）
+const wss = new WebSocket.Server({ server })
 
 wss.on('connection', (ws, req) => {
-  // CORSを許可（どのオリジンからでも接続可能）
   setupWSConnection(ws, req, { gc: true })
 })
 
